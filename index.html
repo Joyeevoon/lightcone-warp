@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>流光定影 · 光锥跃迁</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+ <div id="view">
+  <!-- 全屏背景层 -->
+  <div class="fullbg bg-banner" id="bgBanner"><img class="bgimg" alt=""></div>
+  <div class="fullbg bg-result" id="bgResult">
+    <div class="sky-stars" id="skyStars"></div>
+    <div class="rainbow"></div>
+    <div class="pillar p1"></div><div class="pillar p2"></div><div class="pillar p3"></div>
+    <div class="fog"></div>
+  </div>
+
+  <div id="stage">
+    <!-- ============ 跃迁卡池页 ============ -->
+    <section class="screen" id="banner">
+      <header class="topbar">
+        <img class="logo" src="assets/logo.webp" alt="">
+        <div class="crumb"><small>跃迁</small><b data-bind="poolName">流光定影</b></div>
+        <button class="pill help-btn" id="helpBtn" type="button" aria-label="玩法说明">?</button>
+        <button class="pill edit-btn" id="editBtn" type="button">✎ 自定义</button>
+        <div class="pill cur"><img src="assets/ticket.webp" alt=""><span id="ticketNum">70</span></div>
+        <div class="pill cur jade"><img src="assets/jade.webp" alt=""><span id="jadeNum">178</span><i>+</i></div>
+        <div class="close" aria-hidden="true"></div>
+      </header>
+
+      <nav class="sidenav">
+        <div class="nav-item"><img src="assets/nav1.webp" alt=""></div>
+        <div class="nav-item"><img src="assets/nav2.webp" alt=""></div>
+        <div class="nav-item active"><div class="slot" data-slot="nav"><img class="uimg" alt=""><span class="empty-tip">光锥</span></div></div>
+        <div class="nav-item"><img src="assets/nav4.webp" alt=""></div>
+        <div class="nav-item"><img src="assets/nav5.webp" alt=""></div>
+        <div class="nav-item half"><img src="assets/nav6.webp" alt=""></div>
+      </nav>
+      <div class="shop"><div class="shop-ic"><img src="assets/shop.webp" alt=""></div><span>商店兑换</span></div>
+
+      <main class="panel">
+        <div class="deco-ring r1"></div><div class="deco-ring r2"></div><div class="deco-line"></div>
+        <div class="slot splash" data-slot="splash"><img class="uimg" alt=""></div>
+
+        <div class="tag" data-bind="poolTag">光锥活动跃迁</div>
+        <h1 class="title"><span data-bind="poolName">流光定影</span></h1>
+        <div class="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 6.5V12l3.6 2.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-bind="timer">16小时22分钟</span></div>
+        <div class="descs"><p data-bind-html="desc1"></p><p data-bind-html="desc2"></p></div>
+        <img class="lc3" src="assets/lc3.webp" alt="">
+
+        <div class="namebox">
+          <img class="emblem" src="assets/emblem.webp" alt="">
+          <div class="name-row"><span class="mag"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l4.5 4.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span><span class="lc-name" data-bind="lcName">献给明日的色彩</span></div>
+          <div class="star-bar"><span class="stars" data-stars></span></div>
+        </div>
+
+        <div class="cone banner-cone" id="bannerCone">
+          <div class="cone-back"></div>
+          <div class="cone-front">
+            <div class="slot cone-img" data-slot="card"><img class="uimg" alt="">
+              <button class="upload-tip" type="button" data-upload><b>+</b>上传光锥立绘</button>
+            </div>
+            <div class="cone-sheen"></div>
+          </div>
+        </div>
+      </main>
+
+      <button class="btn-detail" type="button" id="detailBtn">查看详情</button>
+      <button class="btn-warp" type="button" data-pull="1"><span class="cost"><img src="assets/ticket.webp" alt="">× 1</span><span class="txt">跃迁1次</span></button>
+      <button class="btn-warp" type="button" data-pull="10"><span class="cost"><img src="assets/ticket.webp" alt="">× 10</span><span class="txt">跃迁10次</span></button>
+    </section>
+
+    <!-- ============ 抽卡结果页 ============ -->
+    <section class="screen hidden" id="result">
+      <div class="shard s1"></div><div class="shard s2"></div>
+      <div class="plate">
+        <img class="r-emblem" src="assets/rem.webp" alt="">
+        <div class="r-txt">
+          <div class="r-name-row"><span class="r-name" data-bind="lcName">献给明日的色彩</span><img class="r-new" src="assets/rank.webp" alt=""></div>
+          <div class="r-stars stars" data-stars></div>
+        </div>
+      </div>
+      <div class="cone result-cone">
+        <div class="cone-back"></div>
+        <div class="cone-front">
+          <div class="slot cone-img" data-slot="card" data-mirror="1"><img class="uimg" alt=""></div>
+          <div class="cone-sheen"></div>
+        </div>
+      </div>
+      <div class="extra">
+        <img src="assets/xing.webp" alt="">
+        <div><small>额外获得</small><b data-bind="extra">未熄的星芒 x40</b></div>
+      </div>
+      <div class="share"><svg viewBox="0 0 24 24"><circle cx="17" cy="5.5" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17" cy="18.5" r="2.6"/><path d="M8.7 10.7l6-3.7M8.7 13.3l6 3.7" stroke="#fff" stroke-width="1.8"/></svg></div>
+      <div class="tap-hint">点击任意位置返回</div>
+    </section>
+
+    <!-- ============ 新手引导 ============ -->
+    <div id="coach" class="hidden">
+      <div class="coach-block"></div>
+      <div class="coach-spot"></div>
+      <div class="coach-tip">
+        <small class="coach-step"></small>
+        <b class="coach-title"></b>
+        <p class="coach-text"></p>
+        <div class="coach-btns"><button type="button" class="coach-skip">跳过</button><button type="button" class="coach-next">下一步</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 跃迁动画 ============ -->
+  <div id="warp" class="hidden">
+    <video id="warpVideo" preload="auto" playsinline webkit-playsinline disablepictureinpicture disableremoteplayback></video>
+    <div id="warpLoad"><div class="wl-ring"></div><span id="warpPct">跃迁准备中</span><button type="button" id="warpGo" class="hidden">开始跃迁</button></div>
+    <button id="skipBtn" type="button">跳过 ›</button>
+  </div>
+  <div id="flash"></div>
+ </div>
+
+  <!-- ============ 自定义面板 ============ -->
+  <aside id="editor" class="hidden">
+    <div class="ed-head">
+      <b>自定义跃迁</b>
+      <button type="button" id="dockBtn" title="切换面板位置">⇄</button>
+      <button type="button" id="edClose" title="收起">✕</button>
+    </div>
+    <div class="ed-body">
+      <div class="ed-sec">
+        <label class="ed-label">光锥立绘</label>
+        <div class="ed-row">
+          <button type="button" class="ed-btn primary" data-upload>上传图片</button>
+          <button type="button" class="ed-btn" id="removeImg">移除</button>
+        </div>
+        <p class="ed-hint">上传后，卡面、右侧立绘、左侧缩略图、背景和抽卡结果会一起换成这张图。也可以直接把图片拖进页面。</p>
+      </div>
+
+      <div class="ed-sec">
+        <label class="ed-label">调整图片位置</label>
+        <div class="seg" id="slotSeg">
+          <button type="button" data-slot="card" class="on">光锥卡面</button>
+          <button type="button" data-slot="splash">右侧立绘</button>
+          <button type="button" data-slot="nav">左侧缩略图</button>
+        </div>
+        <div class="rng"><span>左右</span><input type="range" id="posX" min="-100" max="100" step="0.5"><output id="posXo"></output></div>
+        <div class="rng"><span>上下</span><input type="range" id="posY" min="-100" max="100" step="0.5"><output id="posYo"></output></div>
+        <div class="rng"><span>缩放</span><input type="range" id="posS" min="0.5" max="4" step="0.01"><output id="posSo"></output></div>
+        <div class="ed-row"><button type="button" class="ed-btn" id="resetPos">重置这一块</button></div>
+        <p class="ed-hint">面板打开时，可以直接在画面上拖动图片，滚轮缩放。</p>
+      </div>
+
+      <div class="ed-sec">
+        <label class="ed-label">光锥</label>
+        <div class="fld"><span>光锥名称</span><input type="text" data-field="lcName" maxlength="24"></div>
+        <div class="fld"><span>星级</span><select data-field="rarity"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option></select></div>
+        <div class="fld"><span>额外获得</span><input type="text" data-field="extra" maxlength="24"></div>
+      </div>
+
+      <div class="ed-sec">
+        <label class="ed-label">卡池文案</label>
+        <div class="fld"><span>卡池名称</span><input type="text" data-field="poolName" maxlength="12"></div>
+        <div class="fld"><span>标签</span><input type="text" data-field="poolTag" maxlength="12"></div>
+        <div class="fld"><span>剩余时间</span><input type="text" data-field="timer" maxlength="16"></div>
+        <div class="fld"><span>说明一</span><input type="text" data-field="desc1" maxlength="40"></div>
+        <div class="fld"><span>说明二</span><input type="text" data-field="desc2" maxlength="40"></div>
+        <p class="ed-hint">说明里的数字会自动标成橙色。</p>
+        <div class="fld"><span>星轨专票</span><input type="number" data-field="tickets" min="0" max="99999"></div>
+        <div class="fld"><span>星琼</span><input type="number" data-field="jade" min="0" max="9999999"></div>
+      </div>
+
+      <div class="ed-sec">
+        <button type="button" class="ed-btn wide" id="resetAll">全部恢复默认</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 玩法说明 ============ -->
+  <div id="help" class="hidden">
+    <div class="help-card">
+      <div class="help-head"><b>玩法说明</b><button type="button" class="help-x" aria-label="关闭">✕</button></div>
+      <ol class="help-list">
+        <li><b>上传立绘</b><span>点卡面上的「+」，或「自定义 → 上传图片」，电脑上也能直接把图拖进页面。卡面、右侧大图、左侧缩略图、背景和抽卡结果会一起换成它。</span></li>
+        <li><b>调整位置</b><span>打开「自定义」，选「光锥卡面 / 右侧立绘 / 左侧缩略图」，在画面上拖动图片，用滚轮或滑块缩放。</span></li>
+        <li><b>修改文案</b><span>光锥名、星级、卡池名、倒计时、说明文字、票数都能改，实时生效，说明里的数字会自动标橙。</span></li>
+        <li><b>跃迁</b><span>点「跃迁1次 / 跃迁10次」播放抽卡动画，右上角可跳过；结果页点任意位置返回卡池。</span></li>
+      </ol>
+      <p class="help-tip">图片和设置只保存在你自己的浏览器里，刷新也不会丢。手机竖着拿也会自动横屏显示。</p>
+      <div class="help-btns"><button type="button" class="ed-btn" id="replayGuide">重新看引导</button><button type="button" class="ed-btn primary help-ok">知道了</button></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <input type="file" id="fileInput" accept="image/*" hidden>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
